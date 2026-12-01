@@ -3,7 +3,7 @@ import type { GenreFilter, GenreId, GenreShelf } from '#shared/types/book'
 
 /**
  * Centered library header featuring the Book a la Carte display title,
- * cozy instructions, genre filter pills with Google Material Symbols,
+ * cozy instructions, genre filter pills with static inline SVG icons,
  * and the interactive "Surprise me" discovery button.
  *
  * Layout note: `relative z-20` ensures header buttons remain cleanly clickable

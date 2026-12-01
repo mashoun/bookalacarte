@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 
-const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://book-a-la-carte.web.app'
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://bookalacarte.web.app'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -57,7 +57,7 @@ export default defineNuxtConfig({
         },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap',
         },
       ],
     },

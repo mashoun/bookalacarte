@@ -7,7 +7,7 @@ A cozy, responsive 3D reading-alcove digital library built with **Nuxt 4**, **Ta
 - **Nuxt 4** (Static Site Generation via `nuxt generate` -> `.output/public`)
 - **Tailwind CSS v4** (`@tailwindcss/vite`, CSS-first `@theme` tokens)
 - **TypeScript** (`strict: true`)
-- **Google Fonts** (`Fraunces`, `Nunito`, and `Material Symbols Rounded`)
+- **Google Fonts** (`Fraunces` and `Nunito`) & **static inline SVG icons** ([app/components/MaterialIcon.vue](app/components/MaterialIcon.vue))
 - **Static JSON catalog** ([app/data/books.json](app/data/books.json))
 - **Firebase Hosting** ([firebase.json](firebase.json))
 
@@ -35,11 +35,13 @@ pnpm fetch-books
 
 ## Deploying to Firebase Static Hosting
 
-1. Build the static site (optionally set your custom domain / Firebase Hosting URL for canonical SEO tags):
+### Manual Deploy
+
+1. Build the static site (defaults to `https://bookalacarte.web.app` for canonical SEO tags):
    ```bash
-   NUXT_PUBLIC_SITE_URL=https://your-project.web.app pnpm generate
+   pnpm generate
    ```
-2. Sign in and select your Firebase project:
+2. Sign in and select your Firebase project (one-time):
    ```bash
    firebase login
    firebase use --add
@@ -48,3 +50,9 @@ pnpm fetch-books
    ```bash
    firebase deploy --only hosting
    ```
+
+### Automatic Deploy on Push to `main`
+
+[.github/workflows/firebase-hosting-merge.yml](.github/workflows/firebase-hosting-merge.yml) builds and deploys to the `live` Firebase Hosting channel on every push to `main`.
+
+To enable it once, add the `FIREBASE_SERVICE_ACCOUNT_BOOKALACARTE` repository secret on GitHub (either by running `firebase init hosting:github` and choosing not to overwrite the workflow file, or by uploading a Firebase Hosting Admin service account JSON key under **Settings → Secrets and variables → Actions**).

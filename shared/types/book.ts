@@ -32,6 +32,30 @@ export type SpineColorKey = (typeof SPINE_COLOR_KEYS)[number]
 
 export type SpineSize = 'narrow' | 'medium' | 'wide'
 
+export const ICON_NAMES = [
+  'arrow_back',
+  'auto_stories',
+  'casino',
+  'close',
+  'description',
+  'download',
+  'explore',
+  'hard_drive',
+  'library_books',
+  'local_library',
+  'menu_book',
+  'nights_stay',
+  'open_in_new',
+  'picture_as_pdf',
+  'psychology',
+  'rocket_launch',
+  'theater_comedy',
+  'translate',
+  'visibility',
+] as const
+
+export type IconName = (typeof ICON_NAMES)[number]
+
 export interface AlternateLink {
   label: string
   url: string
@@ -41,7 +65,7 @@ export interface AlternateLink {
 export interface GenreShelf {
   id: GenreId
   label: string
-  icon: string
+  icon: IconName
   side: ShelfSide
   maxPerRow: number
 }

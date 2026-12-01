@@ -18,7 +18,7 @@ const CATALOG_PATH = path.join(ROOT_DIR, 'app', 'data', 'books.json')
 const BOOKS_OUT_DIR = path.join(ROOT_DIR, 'public', 'books')
 
 const USER_AGENT =
-  'BookALaCarte-LibraryBuilder/1.0 (+https://book-a-la-carte.web.app; static public-domain archive)'
+  'BookALaCarte-LibraryBuilder/1.0 (+https://bookalacarte.web.app; static public-domain archive)'
 
 /**
  * Official Project Gutenberg documented mirror hosts (per MIRRORS.ALL)

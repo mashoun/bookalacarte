@@ -4,7 +4,7 @@ import type { BookEntry, GenreShelf } from '#shared/types/book'
 /**
  * Wooden bookcase component with brass top plaque, recessed interior rows,
  * deterministic decorative filler spines (desktop only), wooden shelf planks,
- * and a Google Fonts Material Symbol genre emblem in the bottom corner.
+ * and a static inline SVG genre emblem in the bottom corner.
  */
 const props = defineProps<{
   shelf: GenreShelf

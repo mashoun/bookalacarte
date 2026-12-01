@@ -90,24 +90,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Google Fonts Material Symbols Rounded defaults */
-.material-symbols-rounded {
-  font-family: "Material Symbols Rounded";
-  font-weight: 500;
-  font-style: normal;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
-  user-select: none;
-}
-
 /* 3D Reading Room Alcove Stage */
 .alcove-stage {
   max-width: 1200px;
