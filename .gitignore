@@ -1,0 +1,23 @@
+# Nuxt build & generated files
+.nuxt
+.output
+.nitro
+.cache
+dist
+
+# Dependencies
+node_modules
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Firebase local cache
+.firebase
+firebase-debug.log
+firebase-debug.*.log
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db

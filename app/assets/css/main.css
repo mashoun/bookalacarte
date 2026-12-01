@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+
+  --color-walnut: #6b4526;
+  --color-espresso: #2d1b0e;
+  --color-case-top: #3a2412;
+  --color-case-bottom: #24150a;
+  --color-wood: #9a6532;
+  --color-wood-dark: #5f3b1a;
+  --color-cream: #fff3d9;
+  --color-cream-muted: #e6cfa3;
+  --color-parchment: #f7e8c4;
+  --color-parchment-deep: #ebd5a4;
+  --color-ink: #3a2412;
+  --color-gold: #e8b84a;
+  --color-gold-dark: #a87a1c;
+  --color-sun: #ffc23d;
+  --color-sun-ink: #3a2a00;
+
+  /* Book spine jewel & earth palette */
+  --color-spine-sapphire: #2f6f9f;
+  --color-spine-terracotta: #b0451a;
+  --color-spine-plum: #6a4c93;
+  --color-spine-forest: #4b7f2a;
+  --color-spine-rust: #c0562b;
+  --color-spine-indigo: #5c4d7d;
+  --color-spine-emerald: #2a7f62;
+  --color-spine-crimson: #b5446e;
+  --color-spine-slate: #3d5a80;
+  --color-spine-ochre: #a06a00;
+  --color-spine-teal: #1f7a8c;
+  --color-spine-burgundy: #9a3b3b;
+
+  /* Decorative filler spine shades */
+  --color-filler-slate: #3f5a63;
+  --color-filler-walnut: #8d5d36;
+  --color-filler-mahogany: #7b4a2a;
+  --color-filler-umber: #5d4630;
+  --color-filler-olive: #6b5a3a;
+  --color-filler-moss: #4a5c45;
+  --color-filler-brick: #8a3f35;
+}
+
+:root {
+  --bg1: #6b4526;
+  --bg2: #2d1b0e;
+  --glow: rgba(255, 214, 140, 0.5);
+  --case: #3a2412;
+  --case2: #24150a;
+  --wood: #9a6532;
+  --wood2: #5f3b1a;
+  --ink: #fff3d9;
+  --muted: #e6cfa3;
+  --paper: #f7e8c4;
+  --paper-ink: #3a2412;
+  --gold: #e8b84a;
+  --gold2: #a87a1c;
+  --sun: #ffc23d;
+  --sunink: #3a2a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg1: #3d2814;
+    --bg2: #150c06;
+    --glow: rgba(255, 190, 110, 0.32);
+    --case: #2b1a0d;
+    --case2: #190e06;
+    --paper: #efdcae;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 25%, var(--glow), transparent 72%),
+    linear-gradient(var(--bg1), var(--bg2));
+  background-attachment: fixed;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Google Fonts Material Symbols Rounded defaults */
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded";
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+  user-select: none;
+}
+
+/* 3D Reading Room Alcove Stage */
+.alcove-stage {
+  max-width: 1200px;
+  margin: 28px auto 0;
+  padding: 0 14px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: end;
+}
+
+.alcove-mid {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+@media (min-width: 861px) {
+  .alcove-stage {
+    margin-top: 34px;
+    grid-template-columns: 1fr minmax(215px, 270px) 1fr;
+    gap: 14px;
+    perspective: 1500px;
+  }
+
+  .alcove-mid {
+    order: 0;
+    gap: 26px;
+  }
+
+  .alcove-wall-left .bookcase {
+    transform: perspective(1500px) rotateY(11deg);
+    transform-origin: right center;
+  }
+
+  .alcove-wall-right .bookcase {
+    transform: perspective(1500px) rotateY(-11deg);
+    transform-origin: left center;
+  }
+}
+
+/* Sunlit Arched Window */
+.alcove-arch {
+  position: relative;
+  width: 164px;
+  height: 204px;
+  border: 9px solid var(--wood);
+  border-radius: 105px 105px 6px 6px;
+  background: linear-gradient(#fff6d6, #f3cf85 60%, #d9a95a);
+  box-shadow:
+    0 0 80px 26px var(--glow),
+    inset 0 0 24px rgba(120, 70, 10, 0.4),
+    0 0 0 2px var(--wood2);
+  overflow: hidden;
+}
+
+@media (min-width: 861px) {
+  .alcove-arch {
+    width: 210px;
+    height: 270px;
+  }
+}
+
+/* Mountain silhouette inside window */
+.alcove-arch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(130, 95, 60, 0.38);
+  clip-path: polygon(
+    0 100%,
+    0 55%,
+    22% 22%,
+    42% 58%,
+    64% 12%,
+    100% 52%,
+    100% 100%
+  );
+}
+
+/* Wooden window mullion bars */
+.alcove-arch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 48%,
+      var(--wood2) 48%,
+      var(--wood2) 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      transparent 31%,
+      var(--wood2) 31%,
+      var(--wood2) 34.5%,
+      transparent 34.5%,
+      transparent 64%,
+      var(--wood2) 64%,
+      var(--wood2) 67.5%,
+      transparent 67.5%
+    );
+}
+
+/* Wooden Welcome Desk */
+.alcove-desk {
+  width: 100%;
+  max-width: 340px;
+  background: linear-gradient(var(--wood), var(--wood2));
+  border: 2px solid var(--wood2);
+  border-radius: 14px 14px 6px 6px;
+  padding: 14px 14px 16px;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.48),
+    inset 0 2px 0 rgba(255, 232, 180, 0.35);
+}
+
+/* Bookcase & Brass Plaque */
+.bookcase {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.bookcase:hover,
+.bookcase:focus-within,
+.bookcase:has(.book-slot.is-highlighted) {
+  z-index: 30;
+}
+
+.bookcase-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(var(--gold), var(--gold2));
+  color: #2c1b06;
+  border: 2px solid var(--wood2);
+  border-radius: 7px 7px 0 0;
+  margin: 0 0 -4px 18px;
+  padding: 2px 14px 3px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.3;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 220, 0.6),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+  position: relative;
+  z-index: 1;
+}
+
+.bookcase-frame {
+  background: linear-gradient(var(--case), var(--case2));
+  border: 8px solid var(--wood);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  box-shadow:
+    inset 0 10px 24px rgba(0, 0, 0, 0.65),
+    0 0 0 2px var(--wood2),
+    0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+.bookcase-plank {
+  height: 14px;
+  background: linear-gradient(var(--wood), var(--wood2));
+  border-top: 1px solid rgba(255, 232, 180, 0.25);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.45),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.bookcase-plank-bottom {
+  border-radius: 0 0 6px 6px;
+}
+
+.bookcase.is-dim .book-spine,
+.bookcase.is-dim .filler-spine {
+  opacity: 0.3;
+  filter: grayscale(0.6);
+}
+
+/* Decorative filler books (desktop only, matching reference mobile behavior) */
+.filler-spine {
+  display: none;
+  border-radius: 3px 3px 1px 1px;
+  opacity: 0.55;
+  flex-shrink: 0;
+  box-shadow:
+    inset 2px 0 3px rgba(255, 255, 255, 0.14),
+    inset -2px 0 4px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+@media (min-width: 861px) {
+  .filler-spine {
+    display: block;
+  }
+}
+
+/* Interactive Vertical Book Spine */
+.book-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  z-index: 1;
+}
+
+.book-slot:hover,
+.book-slot:focus-within,
+.book-slot.is-highlighted {
+  z-index: 35;
+}
+
+.book-spine {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  padding: 18px 4px;
+  border: 0;
+  border-radius: 4px 4px 1px 1px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.15;
+  color: #ffffff;
+  text-align: center;
+  cursor: pointer;
+  box-shadow:
+    inset 4px 0 6px rgba(255, 255, 255, 0.2),
+    inset -4px 0 7px rgba(0, 0, 0, 0.42),
+    0 0 0 1.5px var(--gold),
+    0 4px 10px rgba(0, 0, 0, 0.45),
+    0 0 14px rgba(255, 205, 90, 0.32);
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    opacity 0.25s ease,
+    filter 0.25s ease;
+}
+
+/* Top and bottom gold-foil spine bands */
+.book-spine::before,
+.book-spine::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  height: 4px;
+  border-radius: 1px;
+  background: linear-gradient(var(--gold), var(--gold2));
+  pointer-events: none;
+}
+
+.book-spine::before {
+  top: 9px;
+}
+
+.book-spine::after {
+  bottom: 9px;
+}
+
+.book-slot:hover .book-spine,
+.book-slot:focus-within .book-spine,
+.book-slot.is-highlighted .book-spine {
+  transform: translateY(-12px) rotate(-2deg);
+  box-shadow:
+    inset 4px 0 6px rgba(255, 255, 255, 0.28),
+    inset -4px 0 7px rgba(0, 0, 0, 0.35),
+    0 0 0 2px #fff0b8,
+    0 14px 24px rgba(0, 0, 0, 0.58),
+    0 0 24px rgba(255, 214, 120, 0.62);
+}
+
+.book-spine:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+
+/* Flip-open Parchment Tooltip (Desktop peek + Surprise me) */
+.book-tip {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  width: 205px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--wood2);
+  background: var(--paper);
+  color: var(--paper-ink);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center bottom;
+  transform: translateX(-50%) perspective(500px) rotateX(-75deg) translateY(14px) scale(0.85);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+  transition:
+    opacity 0.26s ease,
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 40;
+}
+
+/* Pointer tail diamond */
+.book-tip::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  background: var(--paper);
+  border-right: 2px solid var(--wood2);
+  border-bottom: 2px solid var(--wood2);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.book-slot:hover .book-tip,
+.book-slot:focus-within .book-tip,
+.book-slot.is-highlighted .book-tip {
+  opacity: 1;
+  transform: translateX(-50%) perspective(500px) rotateX(0deg) translateY(0) scale(1);
+}
+
+/* On narrow mobile screens, tapping a spine opens the modal directly;
+   only show the floating tooltip for explicit "Surprise me" highlights
+   and keep it aligned inside the shelf bounds so it never clips off-screen. */
+@media (max-width: 860px) {
+  .book-slot:hover .book-tip,
+  .book-slot:focus-within .book-tip {
+    opacity: 0;
+    transform: translateX(0) perspective(500px) rotateX(-75deg) translateY(14px) scale(0.85);
+  }
+
+  .book-tip {
+    width: 188px;
+    left: 0;
+    transform: translateX(0) perspective(500px) rotateX(-75deg) translateY(14px) scale(0.85);
+  }
+
+  .book-tip::after {
+    left: 24px;
+    transform: rotate(45deg);
+  }
+
+  .book-slot.is-highlighted .book-tip {
+    opacity: 1;
+    transform: translateX(0) perspective(500px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .book-spine,
+  .book-tip,
+  .bookcase {
+    transition: none !important;
+  }
+  .book-slot:hover .book-spine,
+  .book-slot:focus-within .book-spine,
+  .book-slot.is-highlighted .book-spine {
+    transform: translateY(-4px);
+  }
+}
