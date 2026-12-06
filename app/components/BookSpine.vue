@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { BookEntry, SpineColorKey, SpineSize } from '#shared/types/book'
+import type { BookEntry, SpineSize } from '#shared/types/book'
 
 /**
  * Interactive gold-banded vertical book spine.
@@ -15,30 +15,15 @@ const emit = defineEmits<{
   open: [book: BookEntry]
 }>()
 
-const SPINE_COLOR_CLASSES: Record<SpineColorKey, string> = {
-  sapphire: 'bg-spine-sapphire',
-  terracotta: 'bg-spine-terracotta',
-  plum: 'bg-spine-plum',
-  forest: 'bg-spine-forest',
-  rust: 'bg-spine-rust',
-  indigo: 'bg-spine-indigo',
-  emerald: 'bg-spine-emerald',
-  crimson: 'bg-spine-crimson',
-  slate: 'bg-spine-slate',
-  ochre: 'bg-spine-ochre',
-  teal: 'bg-spine-teal',
-  burgundy: 'bg-spine-burgundy',
-}
-
 /**
  * Touch ergonomics: On mobile viewports, every interactive spine maintains at least
  * a 44px width (w-11) for comfortable tapping; on desktop it varies subtly for
  * organic shelf rhythm.
  */
 const SPINE_SIZE_CLASSES: Record<SpineSize, string> = {
-  narrow: 'w-11 h-32 md:w-10 md:h-28',
-  medium: 'w-12 h-34 md:w-12 md:h-30',
-  wide: 'w-14 h-36 md:w-15 md:h-32',
+  narrow: 'w-11 h-32 lg:w-10 lg:h-28',
+  medium: 'w-12 h-34 lg:w-11 lg:h-30 xl:w-12',
+  wide: 'w-14 h-36 lg:w-13 lg:h-32 xl:w-15',
 }
 
 const spineClasses = computed(() => [

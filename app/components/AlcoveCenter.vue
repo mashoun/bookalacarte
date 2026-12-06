@@ -10,7 +10,7 @@ defineProps<{
 </script>
 
 <template>
-  <aside aria-label="Library overview" class="alcove-mid">
+  <aside aria-label="Library overview" class="alcove-mid" data-scroll-reveal>
     <div class="alcove-arch" aria-hidden="true" />
 
     <div class="alcove-desk text-center">

@@ -17,6 +17,7 @@ export function useLibrary() {
   const activeGenre = useState<GenreFilter>('library-active-genre', () => 'all')
   const highlightedBookId = useState<string | null>('library-highlighted-book', () => null)
   const selectedBookId = useState<string | null>('library-selected-book', () => null)
+  const isSearchOpen = useState<boolean>('library-search-open', () => false)
 
   const genres = computed<GenreShelf[]>(() => catalog.genres)
   const books = computed<BookEntry[]>(() => catalog.books)
@@ -96,6 +97,33 @@ export function useLibrary() {
     selectedBookId.value = null
   }
 
+  function openSearch() {
+    isSearchOpen.value = true
+  }
+
+  function closeSearch() {
+    isSearchOpen.value = false
+  }
+
+  /**
+   * Transitions smoothly from the CommandPalette search overlay to the chosen
+   * book's shelf position and details modal without colliding modal focus traps.
+   */
+  function selectBookFromSearch(book: BookEntry) {
+    isSearchOpen.value = false
+    activeGenre.value = 'all'
+
+    if (import.meta.client) {
+      const bookEl = document.getElementById(`book-${book.id}`)
+      bookEl?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      window.setTimeout(() => {
+        openBookModal(book)
+      }, 90)
+    } else {
+      openBookModal(book)
+    }
+  }
+
   function clearHighlight() {
     highlightedBookId.value = null
   }
@@ -110,12 +138,16 @@ export function useLibrary() {
     activeGenre,
     highlightedBookId,
     selectedBook,
+    isSearchOpen,
     bookCountByGenre,
     booksForGenre,
     selectGenre,
     pickSurpriseBook,
     openBookModal,
     closeBookModal,
+    openSearch,
+    closeSearch,
+    selectBookFromSearch,
     clearHighlight,
   }
 }

@@ -9,12 +9,15 @@ const {
   activeGenre,
   highlightedBookId,
   selectedBook,
+  isSearchOpen,
   bookCountByGenre,
   booksForGenre,
   selectGenre,
   pickSurpriseBook,
   openBookModal,
   closeBookModal,
+  openSearch,
+  selectBookFromSearch,
   clearHighlight,
 } = useLibrary()
 
@@ -93,6 +96,15 @@ useHead(() => ({
   ],
 }))
 
+const pageRef = ref<HTMLElement | null>(null)
+useScrollReveal(pageRef)
+
+const activeGenreLabel = computed(() =>
+  activeGenre.value === 'all'
+    ? undefined
+    : genres.value.find((genre) => genre.id === activeGenre.value)?.label,
+)
+
 function handleStageClick(event: MouseEvent) {
   const target = event.target as HTMLElement | null
   if (highlightedBookId.value && !target?.closest('.book-slot, [data-keep-highlight]')) {
@@ -102,7 +114,7 @@ function handleStageClick(event: MouseEvent) {
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col pb-10" @click="handleStageClick">
+  <div ref="pageRef" class="flex min-h-screen flex-col pb-10" @click="handleStageClick">
     <!-- Skip link for keyboard accessibility -->
     <a
       href="#library-shelves"
@@ -122,6 +134,16 @@ function handleStageClick(event: MouseEvent) {
       @surprise="pickSurpriseBook"
     />
 
+    <!-- Sticky Nuxt UI CommandPalette search trigger bar -->
+    <LibrarySearchBar
+      :total-books="books.length"
+      :active-genre="activeGenre"
+      :active-genre-label="activeGenreLabel"
+      @open-search="openSearch"
+      @clear-genre="selectGenre('all')"
+      @surprise="pickSurpriseBook"
+    />
+
     <!-- Live region announces active shelf filter changes to screen readers -->
     <p class="sr-only" aria-live="polite">
       {{
@@ -133,39 +155,67 @@ function handleStageClick(event: MouseEvent) {
 
     <main id="library-shelves" class="alcove-stage flex-1">
       <!-- Left 3D angled bookcase wall -->
-      <div class="alcove-wall-left flex flex-col gap-5">
-        <BookShelf
+      <div class="alcove-wall-left flex min-w-0 flex-col gap-5">
+        <div
           v-for="shelf in leftShelves"
           :key="shelf.id"
-          :shelf="shelf"
-          :books="booksForGenre(shelf.id)"
-          :is-dimmed="activeGenre !== 'all' && activeGenre !== shelf.id"
-          :highlighted-book-id="highlightedBookId"
-          @open-book="openBookModal"
-        />
+          data-scroll-reveal
+          class="relative"
+        >
+          <BookShelf
+            :shelf="shelf"
+            :books="booksForGenre(shelf.id)"
+            :is-dimmed="activeGenre !== 'all' && activeGenre !== shelf.id"
+            :highlighted-book-id="highlightedBookId"
+            @open-book="openBookModal"
+          />
+        </div>
       </div>
 
       <!-- Center sunlit arched window & wooden welcome desk -->
       <AlcoveCenter :total-books="books.length" :total-genres="genres.length" />
 
       <!-- Right 3D angled bookcase wall -->
-      <div class="alcove-wall-right flex flex-col gap-5">
-        <BookShelf
+      <div class="alcove-wall-right flex min-w-0 flex-col gap-5">
+        <div
           v-for="shelf in rightShelves"
           :key="shelf.id"
-          :shelf="shelf"
-          :books="booksForGenre(shelf.id)"
-          :is-dimmed="activeGenre !== 'all' && activeGenre !== shelf.id"
-          :highlighted-book-id="highlightedBookId"
-          @open-book="openBookModal"
-        />
+          data-scroll-reveal
+          class="relative"
+        >
+          <BookShelf
+            :shelf="shelf"
+            :books="booksForGenre(shelf.id)"
+            :is-dimmed="activeGenre !== 'all' && activeGenre !== shelf.id"
+            :highlighted-book-id="highlightedBookId"
+            @open-book="openBookModal"
+          />
+        </div>
       </div>
     </main>
 
-    <footer class="mx-auto mt-10 max-w-[62ch] px-4 text-center text-sm leading-relaxed text-cream-muted font-mono">
-      <p>version 1.0.3</p>
+    <footer
+      data-scroll-reveal
+      class="mx-auto mt-10 max-w-[62ch] px-4 text-center font-mono text-sm leading-relaxed text-cream-muted"
+    >
+      <p>version 1.1.3</p>
     </footer>
 
     <BookModal :book="selectedBook" @close="closeBookModal" />
+
+    <LibrarySearchModal
+      v-model:open="isSearchOpen"
+      :books="books"
+      :genres="genres"
+      :book-count-by-genre="bookCountByGenre"
+      @select-book="selectBookFromSearch"
+      @select-genre="selectGenre"
+      @surprise="pickSurpriseBook"
+    />
+
+    <!-- Pure-WebGL sunlit dust motes, candlelit cursor lantern & golden click ripples -->
+    <ClientOnly>
+      <LibraryAtmosphere :active-genre="activeGenre" />
+    </ClientOnly>
   </div>
 </template>

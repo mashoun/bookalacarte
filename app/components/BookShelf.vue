@@ -89,9 +89,9 @@ const rows = computed<BookEntry[][]>(() => {
     <div class="bookcase-frame">
       <div v-for="(rowBooks, rowIndex) in rows" :key="`${shelf.id}-row-${rowIndex}`">
         <div
-          class="flex flex-wrap items-end gap-2 px-3.5 pt-7 md:flex-nowrap md:gap-1 md:px-3"
+          class="flex flex-wrap items-end gap-2 px-3.5 pt-7 lg:flex-nowrap lg:gap-1 lg:px-3"
         >
-          <!-- Left decorative filler books (desktop only) -->
+          <!-- Left decorative filler books (desktop only; hidden on dense 4-book rows below xl) -->
           <span
             v-for="filler in buildFillers(
               `${shelf.id}-${rowIndex}-start`,
@@ -99,7 +99,11 @@ const rows = computed<BookEntry[][]>(() => {
             )"
             :key="filler.id"
             class="filler-spine"
-            :class="[filler.colorClass, filler.sizeClass]"
+            :class="[
+              filler.colorClass,
+              filler.sizeClass,
+              rowBooks.length >= 4 ? 'hidden xl:block' : 'hidden lg:block',
+            ]"
             aria-hidden="true"
           />
 
@@ -118,7 +122,11 @@ const rows = computed<BookEntry[][]>(() => {
               )"
               :key="filler.id"
               class="filler-spine"
-              :class="[filler.colorClass, filler.sizeClass]"
+              :class="[
+                filler.colorClass,
+                filler.sizeClass,
+                rowBooks.length >= 4 ? 'hidden xl:block' : 'hidden lg:block',
+              ]"
               aria-hidden="true"
             />
           </template>
@@ -126,7 +134,7 @@ const rows = computed<BookEntry[][]>(() => {
           <!-- Genre emblem tucked into the right corner of the final shelf row -->
           <span
             v-if="rowIndex === rows.length - 1"
-            class="ml-auto hidden pb-1.5 pl-2 text-gold/85 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] md:inline-flex"
+            class="ml-auto hidden pb-1.5 pl-2 text-gold/85 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] xl:inline-flex"
             aria-hidden="true"
           >
             <MaterialIcon :name="shelf.icon" size-class="text-[28px]" />

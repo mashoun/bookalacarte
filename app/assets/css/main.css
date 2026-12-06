@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@nuxt/ui";
 
 @theme {
   --font-display: "Fraunces", Georgia, serif;
@@ -60,6 +61,28 @@
   --gold2: #a87a1c;
   --sun: #ffc23d;
   --sunink: #3a2a00;
+
+  /* Nuxt UI semantic tokens aligned with the walnut & parchment library theme */
+  --ui-primary: #a87a1c;
+  --ui-bg: #f7e8c4;
+  --ui-bg-muted: #f2dfb3;
+  --ui-bg-elevated: #ebd5a4;
+  --ui-bg-accented: #dfc488;
+  --ui-bg-inverted: #3a2412;
+
+  --ui-text-dimmed: #7c5b3b;
+  --ui-text-muted: #654528;
+  --ui-text-toned: #4f3319;
+  --ui-text: #3a2412;
+  --ui-text-highlighted: #24150a;
+  --ui-text-inverted: #fff3d9;
+
+  --ui-border: rgba(95, 59, 26, 0.28);
+  --ui-border-muted: rgba(95, 59, 26, 0.18);
+  --ui-border-accented: rgba(95, 59, 26, 0.42);
+  --ui-border-inverted: #3a2412;
+
+  --ui-radius: 0.375rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -70,11 +93,17 @@
     --case: #2b1a0d;
     --case2: #190e06;
     --paper: #efdcae;
+
+    --ui-bg: #efdcae;
+    --ui-bg-muted: #e6cf98;
+    --ui-bg-elevated: #dec282;
+    --ui-bg-accented: #d1b26d;
   }
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -109,26 +138,29 @@ body {
   gap: 22px;
 }
 
-@media (min-width: 861px) {
+@media (min-width: 1024px) {
   .alcove-stage {
     margin-top: 34px;
-    grid-template-columns: 1fr minmax(215px, 270px) 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(215px, 260px) minmax(0, 1fr);
     gap: 14px;
+    align-items: start;
     perspective: 1500px;
   }
 
   .alcove-mid {
     order: 0;
+    position: sticky;
+    top: 5.5rem;
     gap: 26px;
   }
 
   .alcove-wall-left .bookcase {
-    transform: perspective(1500px) rotateY(11deg);
+    transform: perspective(1500px) rotateY(10deg);
     transform-origin: right center;
   }
 
   .alcove-wall-right .bookcase {
-    transform: perspective(1500px) rotateY(-11deg);
+    transform: perspective(1500px) rotateY(-10deg);
     transform-origin: left center;
   }
 }
@@ -148,7 +180,7 @@ body {
   overflow: hidden;
 }
 
-@media (min-width: 861px) {
+@media (min-width: 1024px) {
   .alcove-arch {
     width: 210px;
     height: 270px;
@@ -274,9 +306,8 @@ body {
   filter: grayscale(0.6);
 }
 
-/* Decorative filler books (desktop only, matching reference mobile behavior) */
+/* Decorative filler books (desktop only, visibility controlled via Tailwind responsive classes) */
 .filler-spine {
-  display: none;
   border-radius: 3px 3px 1px 1px;
   opacity: 0.55;
   flex-shrink: 0;
@@ -284,12 +315,6 @@ body {
     inset 2px 0 3px rgba(255, 255, 255, 0.14),
     inset -2px 0 4px rgba(0, 0, 0, 0.45);
   transition: opacity 0.25s ease, filter 0.25s ease;
-}
-
-@media (min-width: 861px) {
-  .filler-spine {
-    display: block;
-  }
 }
 
 /* Interactive Vertical Book Spine */
@@ -422,7 +447,7 @@ body {
 /* On narrow mobile screens, tapping a spine opens the modal directly;
    only show the floating tooltip for explicit "Surprise me" highlights
    and keep it aligned inside the shelf bounds so it never clips off-screen. */
-@media (max-width: 860px) {
+@media (max-width: 1023px) {
   .book-slot:hover .book-tip,
   .book-slot:focus-within .book-tip {
     opacity: 0;
@@ -430,20 +455,50 @@ body {
   }
 
   .book-tip {
-    width: 188px;
-    left: 0;
-    transform: translateX(0) perspective(500px) rotateX(-75deg) translateY(14px) scale(0.85);
+    width: min(188px, calc(100vw - 2rem));
+    left: 50%;
+    transform: translateX(-50%) perspective(500px) rotateX(-75deg) translateY(14px) scale(0.85);
   }
 
   .book-tip::after {
-    left: 24px;
-    transform: rotate(45deg);
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
   }
 
   .book-slot.is-highlighted .book-tip {
     opacity: 1;
-    transform: translateX(0) perspective(500px) rotateX(0deg) translateY(0) scale(1);
+    transform: translateX(-50%) perspective(500px) rotateX(0deg) translateY(0) scale(1);
   }
+}
+
+/* Bidirectional Scroll-Reveal Animation (scroll down + scroll up) */
+[data-scroll-reveal] {
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-scroll-reveal][data-reveal="below"] {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.975);
+}
+
+[data-scroll-reveal][data-reveal="above"] {
+  opacity: 0;
+  transform: translate3d(0, -28px, 0) scale(0.975);
+}
+
+[data-scroll-reveal][data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+[data-scroll-reveal]:hover,
+[data-scroll-reveal]:focus-within,
+[data-scroll-reveal]:has(.book-slot.is-highlighted) {
+  z-index: 30;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -452,8 +507,13 @@ body {
   }
   .book-spine,
   .book-tip,
-  .bookcase {
+  .bookcase,
+  [data-scroll-reveal] {
     transition: none !important;
+  }
+  [data-scroll-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
   .book-slot:hover .book-spine,
   .book-slot:focus-within .book-spine,

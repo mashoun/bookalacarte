@@ -1,15 +1,48 @@
-import tailwindcss from '@tailwindcss/vite'
-
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://bookalacarte.web.app'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
 
+  modules: ['@nuxt/ui'],
+
   css: ['~/assets/css/main.css'],
 
-  vite: {
-    plugins: [tailwindcss()],
+  ui: {
+    colorMode: false,
+    fonts: false,
+  },
+
+  icon: {
+    clientBundle: {
+      scan: {
+        globInclude: ['**/*.{vue,ts,js}'],
+      },
+      icons: [
+        'lucide:arrow-left',
+        'lucide:arrow-right',
+        'lucide:book-open',
+        'lucide:brain',
+        'lucide:check',
+        'lucide:chevron-right',
+        'lucide:compass',
+        'lucide:dices',
+        'lucide:download',
+        'lucide:drama',
+        'lucide:external-link',
+        'lucide:eye',
+        'lucide:file-text',
+        'lucide:hard-drive',
+        'lucide:languages',
+        'lucide:library',
+        'lucide:loader-circle',
+        'lucide:moon',
+        'lucide:rocket',
+        'lucide:search',
+        'lucide:sparkles',
+        'lucide:x',
+      ],
+    },
   },
 
   typescript: {
