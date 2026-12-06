@@ -8,6 +8,8 @@ export const GENRE_IDS = [
   'gothic-horror',
   'nonfiction',
   'humor',
+  'realistic-fiction',
+  'short-stories',
 ] as const
 
 export type GenreId = (typeof GENRE_IDS)[number]

@@ -46,6 +46,8 @@ export function useLibrary() {
       'gothic-horror': 0,
       nonfiction: 0,
       humor: 0,
+      'realistic-fiction': 0,
+      'short-stories': 0,
     }
     for (const book of catalog.books) {
       counts[book.genreId] += 1

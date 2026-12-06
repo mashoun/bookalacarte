@@ -1,6 +1,6 @@
 # Book a la Carte
 
-A cozy, responsive 3D reading-alcove digital library built with **Nuxt 4**, **Tailwind CSS v4**, **TypeScript**, and **Firebase Static Hosting**. Browse a library of free books across 9 genres, including Humor, and download any volume directly as a cleanly typeset PDF.
+A cozy, responsive 3D reading-alcove digital library built with **Nuxt 4**, **Tailwind CSS v4**, **TypeScript**, and **Firebase Static Hosting**. Browse a library of free books across 11 genres, including Humor, Realistic Fiction and Short Stories, and download any volume directly as a cleanly typeset PDF.
 
 ## Stack
 
