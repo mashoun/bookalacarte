@@ -39,6 +39,7 @@ export default defineNuxtConfig({
         'lucide:moon',
         'lucide:rocket',
         'lucide:search',
+        'lucide:smile',
         'lucide:sparkles',
         'lucide:x',
       ],

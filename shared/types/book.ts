@@ -7,6 +7,7 @@ export const GENRE_IDS = [
   'science-fiction',
   'gothic-horror',
   'nonfiction',
+  'humor',
 ] as const
 
 export type GenreId = (typeof GENRE_IDS)[number]
@@ -53,6 +54,7 @@ export const ICON_NAMES = [
   'psychology',
   'rocket_launch',
   'search',
+  'sentiment_very_satisfied',
   'theater_comedy',
   'translate',
   'visibility',

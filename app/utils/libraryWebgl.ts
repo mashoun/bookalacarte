@@ -26,6 +26,7 @@ const GENRE_ACCENTS: Record<GenreFilter, RgbTuple> = {
   'mystery-thriller': [0.56, 0.9, 0.82],
   'gothic-horror': [1.0, 0.56, 0.52],
   nonfiction: [0.98, 0.86, 0.52],
+  humor: [1.0, 0.9, 0.4],
 }
 
 interface DustMote {
