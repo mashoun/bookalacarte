@@ -36,8 +36,8 @@ defineProps<{
         Welcome to Book a la Carte
       </p>
       <p class="mt-1 text-xs leading-snug text-cream-muted">
-        Pick any shelf across {{ totalGenres }} genres and download {{ totalBooks }} free classic
-        books straight to PDF.
+        Pick any shelf across {{ totalGenres }} genres and open or download {{ totalBooks }} books
+        straight to PDF.
       </p>
     </div>
   </aside>

@@ -582,6 +582,11 @@ async function main() {
         continue
       }
 
+      if (book.pdfPath && /^https?:\/\//i.test(book.pdfPath)) {
+        console.log(`[${i + 1}/${catalog.books.length}] Skipped external PDF: ${book.title}`)
+        continue
+      }
+
       const outPath = path.join(BOOKS_OUT_DIR, `${book.slug}.pdf`)
 
       if (skipExisting && existsSync(outPath)) {

@@ -37,7 +37,9 @@ export function useLibrary() {
   const bookCountByGenre = computed<Record<GenreId, number>>(() => {
     const counts: Record<GenreId, number> = {
       classic: 0,
+      fantasy: 0,
       play: 0,
+      'mystery-thriller': 0,
       'adventure-survival': 0,
       'science-fiction': 0,
       'gothic-horror': 0,

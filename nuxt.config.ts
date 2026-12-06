@@ -41,7 +41,7 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'en',
       },
-      title: 'Book a la Carte — Free Classic Books & Direct PDF Library',
+      title: 'Book a la Carte — Digital Bookshelf & Free PDF Library',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },

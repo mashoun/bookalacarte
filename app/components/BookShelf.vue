@@ -93,7 +93,10 @@ const rows = computed<BookEntry[][]>(() => {
         >
           <!-- Left decorative filler books (desktop only) -->
           <span
-            v-for="filler in buildFillers(`${shelf.id}-${rowIndex}-start`, rowBooks.length === 1 ? 3 : 2)"
+            v-for="filler in buildFillers(
+              `${shelf.id}-${rowIndex}-start`,
+              rowBooks.length === 1 ? 3 : rowBooks.length >= 4 ? 1 : 2,
+            )"
             :key="filler.id"
             class="filler-spine"
             :class="[filler.colorClass, filler.sizeClass]"
@@ -111,7 +114,7 @@ const rows = computed<BookEntry[][]>(() => {
             <span
               v-for="filler in buildFillers(
                 `${shelf.id}-${rowIndex}-mid-${bookIndex}`,
-                rowBooks.length === 1 ? 3 : 2,
+                rowBooks.length === 1 ? 3 : rowBooks.length >= 4 ? 1 : 2,
               )"
               :key="filler.id"
               class="filler-spine"

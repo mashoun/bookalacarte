@@ -21,8 +21,8 @@ const {
 const config = useRuntimeConfig()
 const siteUrl = computed(() => config.public.siteUrl.replace(/\/+$/, ''))
 
-const pageTitle = `${siteName} — Free Classic Books & Direct PDF Library`
-const pageDescription = `Explore ${books.value.length} timeless public-domain classics across ${genres.value.length} shelves in a cozy digital library. Browse Classics, Plays, Adventure, Sci-Fi, Gothic & Nonfiction and download any book directly as a free PDF.`
+const pageTitle = `${siteName} — Digital Bookshelf & Free PDF Library`
+const pageDescription = `Explore ${books.value.length} books across ${genres.value.length} shelves in a cozy digital library. Browse Classics, Fantasy & Magic, Mystery & Thriller, Plays, Adventure, Sci-Fi, Gothic & Nonfiction and open or download any book as a PDF.`
 
 useServerSeoMeta({
   robots: 'index, follow',
@@ -71,7 +71,11 @@ const jsonLd = computed(() =>
           encoding: {
             '@type': 'MediaObject',
             encodingFormat: 'application/pdf',
-            contentUrl: `${siteUrl.value}${book.pdfPath}`,
+            contentUrl:
+              book.pdfDownloadUrl ||
+              (/^https?:\/\//i.test(book.pdfPath)
+                ? book.pdfPath
+                : `${siteUrl.value}${book.pdfPath}`),
           },
         },
       })),
@@ -158,8 +162,8 @@ function handleStageClick(event: MouseEvent) {
       </div>
     </main>
 
-    <footer class="mx-auto mt-10 max-w-[62ch] px-4 text-center text-sm leading-relaxed text-cream-muted">
-      <p>Built with ❤️ by <a href="mailto:moukhtar.ayobi@gmail.com" class="text-sun">Moukhtar Al Ayoubi</a></p>
+    <footer class="mx-auto mt-10 max-w-[62ch] px-4 text-center text-sm leading-relaxed text-cream-muted font-mono">
+      <p>version 1.0.3</p>
     </footer>
 
     <BookModal :book="selectedBook" @close="closeBookModal" />

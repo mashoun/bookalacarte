@@ -1,6 +1,8 @@
 export const GENRE_IDS = [
   'classic',
+  'fantasy',
   'play',
+  'mystery-thriller',
   'adventure-survival',
   'science-fiction',
   'gothic-horror',
@@ -34,6 +36,7 @@ export type SpineSize = 'narrow' | 'medium' | 'wide'
 
 export const ICON_NAMES = [
   'arrow_back',
+  'auto_awesome',
   'auto_stories',
   'casino',
   'close',
@@ -49,6 +52,7 @@ export const ICON_NAMES = [
   'picture_as_pdf',
   'psychology',
   'rocket_launch',
+  'search',
   'theater_comedy',
   'translate',
   'visibility',
@@ -79,10 +83,11 @@ export interface BookEntry {
   genreLabel: string
   year: string
   description: string
-  sourceUrl: string
-  sourceName: string
+  sourceUrl?: string
+  sourceName?: string
   alternateLink?: AlternateLink
   pdfPath: string
+  pdfDownloadUrl?: string
   pdfFilename: string
   fileSizeBytes: number
   fileSizeLabel: string

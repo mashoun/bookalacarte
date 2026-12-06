@@ -20,6 +20,16 @@ const emit = defineEmits<{
 
 const closeBtnRef = ref<HTMLButtonElement | null>(null)
 
+const isExternalPdf = computed(() =>
+  Boolean(props.book && /^https?:\/\//i.test(props.book.pdfPath)),
+)
+
+const openPdfHref = computed(() => props.book?.pdfPath ?? '#')
+
+const downloadPdfHref = computed(
+  () => props.book?.pdfDownloadUrl || props.book?.pdfPath || '#',
+)
+
 const SPINE_COLOR_CLASSES: Record<SpineColorKey, string> = {
   sapphire: 'bg-spine-sapphire',
   terracotta: 'bg-spine-terracotta',
@@ -144,7 +154,7 @@ onUnmounted(() => {
                 class="inline-flex items-center gap-1 rounded-lg border border-wood-dark/25 bg-parchment-deep/75 px-2.5 py-1"
               >
                 <MaterialIcon name="picture_as_pdf" size-class="text-[16px] text-spine-burgundy" />
-                <span>Direct PDF</span>
+                <span>{{ isExternalPdf ? 'Google Drive PDF' : 'Direct PDF' }}</span>
               </span>
               <span
                 class="inline-flex items-center gap-1 rounded-lg border border-wood-dark/25 bg-parchment-deep/75 px-2.5 py-1"
@@ -164,8 +174,10 @@ onUnmounted(() => {
             <!-- Primary & secondary PDF actions -->
             <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
               <a
-                :href="book.pdfPath"
-                :download="book.pdfFilename"
+                :href="downloadPdfHref"
+                :download="isExternalPdf ? undefined : book.pdfFilename"
+                :target="isExternalPdf ? '_blank' : undefined"
+                :rel="isExternalPdf ? 'noopener noreferrer' : undefined"
                 class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-gold-dark bg-sun px-5 py-2.5 text-sm font-bold text-sun-ink shadow-md transition-colors duration-150 hover:bg-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood-dark focus-visible:ring-offset-2 focus-visible:ring-offset-parchment"
               >
                 <MaterialIcon name="download" size-class="text-[20px]" />
@@ -173,7 +185,7 @@ onUnmounted(() => {
               </a>
 
               <a
-                :href="book.pdfPath"
+                :href="openPdfHref"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-wood-dark/70 bg-wood px-4 py-2.5 text-sm font-bold text-cream shadow-sm transition-colors duration-150 hover:bg-wood-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-parchment"
@@ -185,16 +197,18 @@ onUnmounted(() => {
 
             <!-- Optional alternate reading links (e.g. Modern English Macbeth + original source) -->
             <div
+              v-if="book.sourceUrl || book.alternateLink"
               class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-wood-dark/20 pt-3.5 text-xs text-ink/75"
             >
               <a
+                v-if="book.sourceUrl"
                 :href="book.sourceUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1 font-semibold underline decoration-wood-dark/40 underline-offset-2 transition-colors hover:text-wood-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun"
               >
                 <MaterialIcon name="open_in_new" size-class="text-[14px]" />
-                <span>Read online ({{ book.sourceName }})</span>
+                <span>Read online ({{ book.sourceName || 'Source' }})</span>
               </a>
 
               <a

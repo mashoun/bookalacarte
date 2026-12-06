@@ -313,9 +313,10 @@ body {
   justify-content: center;
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  padding: 18px 4px;
+  padding: 16px 4px;
   border: 0;
   border-radius: 4px 4px 1px 1px;
+  overflow: hidden;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 11px;
