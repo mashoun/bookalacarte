@@ -854,24 +854,6 @@
       "spineSize": "narrow"
     },
     {
-      "id": "the-whispering-dark",
-      "slug": "the-whispering-dark",
-      "title": "The Whispering Dark",
-      "author": "Kelly Andrew",
-      "genreId": "gothic-horror",
-      "genreLabel": "Gothic & horror",
-      "year": "2022",
-      "description": "Born deaf and drawn into an elite university's occult underworld, Delaney Meyers teams up with an enigmatic classmate who keeps slipping back from the dead.",
-      "pdfPath": "https://drive.google.com/file/d/1fq7GXgSaWqzbPtjsrm-RiRovz2HrBbH0/preview",
-      "pdfDownloadUrl": "https://drive.google.com/uc?export=download&id=1fq7GXgSaWqzbPtjsrm-RiRovz2HrBbH0",
-      "pdfFilename": "The-Whispering-Dark-Kelly-Andrew.pdf",
-      "fileSizeBytes": 10800333,
-      "fileSizeLabel": "10.3 MB",
-      "pageCount": 0,
-      "spineColor": "indigo",
-      "spineSize": "medium"
-    },
-    {
       "id": "trapped-in-bat-wing-hall",
       "slug": "trapped-in-bat-wing-hall",
       "title": "Trapped in Bat Wing Hall",
