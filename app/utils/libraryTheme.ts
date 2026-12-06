@@ -28,4 +28,7 @@ export const GENRE_LUCIDE_ICONS = {
   'mystery-thriller': 'i-lucide-search',
   'gothic-horror': 'i-lucide-moon',
   nonfiction: 'i-lucide-brain',
+  humor: 'i-lucide-smile',
+  'realistic-fiction': 'i-lucide-users',
+  'short-stories': 'i-lucide-scroll-text',
 } as const satisfies Record<GenreId, string>

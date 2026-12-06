@@ -70,6 +70,7 @@ const rows = computed<BookEntry[][]>(() => {
   for (let i = 0; i < props.books.length; i += perRow) {
     result.push(props.books.slice(i, i + perRow))
   }
+  if (result.length === 0) result.push([])
   return result
 })
 </script>

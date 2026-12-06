@@ -25,7 +25,7 @@ const config = useRuntimeConfig()
 const siteUrl = computed(() => config.public.siteUrl.replace(/\/+$/, ''))
 
 const pageTitle = `${siteName} — Digital Bookshelf & Free PDF Library`
-const pageDescription = `Explore ${books.value.length} books across ${genres.value.length} shelves in a cozy digital library. Browse Classics, Fantasy & Magic, Mystery & Thriller, Plays, Adventure, Sci-Fi, Gothic & Nonfiction and open or download any book as a PDF.`
+const pageDescription = `Explore ${books.value.length} books across ${genres.value.length} shelves in a cozy digital library. Browse Classics, Plays, Adventure, Fantasy, Sci-Fi, Mystery, Gothic, Humor, Realistic Fiction, Short Stories and Non Fiction, then open or download any book as a PDF.`
 
 useServerSeoMeta({
   robots: 'index, follow',
